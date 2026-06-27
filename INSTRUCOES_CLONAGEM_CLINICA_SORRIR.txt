@@ -1,0 +1,466 @@
+============================================================================
+ BRIEFING PARA O CLAUDE CODE
+ Clonar o template "landing_page" (Dra. Karina Barcellos) -> novo projeto
+ real para a CLÍNICA SORRIR (Recife/PE)
+============================================================================
+
+CONTEXTO
+----------------------------------------------------------------------------
+Este projeto-modelo (landing_page) é uma landing page React + TypeScript +
+Tailwind, construída em arquitetura orientada a dados (SOLID), pensada para
+revenda: conteúdo isolado em src/config e src/data, visual em
+src/components, utilitários de segurança em src/lib/security.ts.
+
+Vamos usar este modelo como BASE para criar um projeto NOVO E SEPARADO para
+uma clínica real: CLÍNICA SORRIR (Recife/PE). A clínica ainda NÃO fechou
+contrato — este projeto está sendo feito como aposta ("tudo ou nada") para
+demonstrar o trabalho, então:
+  - NÃO alterar o projeto original (landing_page). Ele continua sendo o
+    modelo/template para futuras revendas.
+  - Criar uma CÓPIA INDEPENDENTE em outra pasta, com git próprio.
+  - Manter 100% a mesma arquitetura, padrões de SOLID, organização de
+    pastas e práticas de segurança do projeto original. Não simplificar,
+    não misturar conteúdo dentro dos componentes visuais.
+
+ORIGEM E DESTINO
+----------------------------------------------------------------------------
+Origem (NÃO TOCAR):
+  C:\Users\vanes\OneDrive\Documentos\eu\OneDrive\Documentos\Projetos\landing_page
+
+Destino (já existe, pasta vazia, pronta para receber o novo projeto):
+  C:\Users\vanes\TRABALHOS.FREELA\sorrir_clinica
+
+============================================================================
+PASSO 1 — COPIAR O PROJETO
+============================================================================
+Copiar a pasta "landing_page" inteira para "sorrir_clinica", EXCETO:
+  - node_modules/   (reinstala com "npm install" no destino)
+  - dist/           (é gerado pelo build, não precisa copiar)
+  - .git/           (o novo projeto precisa de um repositório git PRÓPRIO,
+                     não deve herdar o histórico/remote do template)
+
+Depois de copiar:
+  1. Dentro de "sorrir_clinica", rodar: git init
+  2. Criar repositório novo no GitHub (ex.: "clinica-sorrir-landing") e
+     conectar como remote.
+  3. Rodar "npm install" para recriar node_modules no destino.
+
+============================================================================
+PASSO 2 — METADADOS DO PROJETO (renomear o que ainda fala "Karina Barcellos")
+============================================================================
+Arquivos a editar:
+
+1) package.json
+   - "name": "landing-page-karina-barcellos"  ->  "clinica-sorrir"
+   - "description": atualizar para "Landing page institucional da Clínica
+     Sorrir (odontologia) - arquitetura componentizada (React + TS +
+     Tailwind)."
+
+2) index.html
+   - <title>Dra. Karina Barcellos</title>
+       -> <title>Sorrir Clínica Odontológica</title>
+   - meta description:
+       -> "Clínica Sorrir Odontológica em Recife/PE. Atendimento completo
+          em odontologia com equipe especializada. Agende sua consulta."
+   - og:title -> "Sorrir Clínica Odontológica"
+   - og:description -> "Seu sorriso merece o melhor."
+   - favicon: por ora pode manter o favicon.svg existente até recebermos
+     um favicon oficial da clínica (ver PENDÊNCIAS no final).
+
+3) README.md
+   - Título -> "# Landing Page — Sorrir Clínica Odontológica"
+   - Ajustar o texto introdutório citando "Clínica Sorrir" em vez do
+     template genérico.
+
+============================================================================
+PASSO 3 — DADOS REAIS DA CLÍNICA (src/config/site.config.ts)
+============================================================================
+Substituir o objeto siteConfig por estes dados REAIS (extraídos do print
+enviado pela cliente em 26/06/2026):
+
+  nomeClinica: "Sorrir"
+  especialidade: "Clínica Odontológica" (ver nota abaixo sobre como o
+    template usa "nomeClinica"/"especialidade" — PASSO 5 explica a
+    adaptação de textos, porque o template foi escrito para 1 profissional
+    e a Sorrir tem uma EQUIPE de 3 dentistas)
+
+  whatsapp: "5581984131010"
+    (telefone informado: (81) 98413-1010 -> DDI 55 + DDD 81 + número)
+
+  email: ainda não informado pela clínica (ver PENDÊNCIAS)
+
+  endereco: "Rua Apulcro de Assunção, 620 - San Martin, Recife/PE"
+
+  horario: "Segunda a sábado" — A clínica destacou no material "Estamos
+    abertos de segunda à sábado!", mas NÃO foi informado o horário exato
+    (ex.: 08h às 18h). Usar texto provisório "Segunda a sábado — consulte
+    horários" até a cliente confirmar os horários exatos (ver PENDÊNCIAS).
+
+  desenvolvedor: manter "Vanessa Matias" (assinatura no rodapé)
+
+  redes:
+    instagram: ainda não informado (ver PENDÊNCIAS) — deixar
+      "https://instagram.com/" como placeholder até receber o @ real.
+    facebook / linkedin: idem, manter placeholder ou remover do footer se
+      a clínica não usar essas redes.
+
+  imagens.hero / imagens.sobre: AINDA NÃO TEMOS fotos reais da Clínica
+  Sorrir (interior, fachada, equipe). As fotos atuais em public/fotos
+  (sobre2.jpg, sobre3.jpg, aparelho.jpg etc.) pertencem ao projeto-modelo
+  da Dra. Karina e NÃO podem ser publicadas como se fossem da Sorrir.
+  Usar como placeholder temporário SOMENTE para testar o layout durante o
+  desenvolvimento, e marcar claramente (ex.: comentário no código) que
+  precisam ser substituídas antes de publicar de verdade. Ver PENDÊNCIAS.
+
+============================================================================
+PASSO 4 — PALETA DE CORES OFICIAL (src/config/theme.ts)
+============================================================================
+CONFIRMADO pela cliente em 26/06/2026 (substitui a estimativa anterior).
+Estes são os hex OFICIAIS da identidade visual da Sorrir — usar exatamente
+estes valores, sem arredondar:
+
+  export const palette = {
+    brand: "#B47D26",      // dourado - destaque, ícones, botão principal
+    brandDark: "#8C6526",  // dourado mais escuro - hover/contraste do botão
+                            // (não foi enviado um hex de hover oficial;
+                            // este é um escurecimento do brand, ajustar se
+                            // a cliente mandar um valor específico)
+    blush: "#FAEADD",      // fundo creme - cor de fundo principal das seções
+    blushLight: "#FDF3EA", // creme claro - brilho central do radial / fundo
+                            // claro alternado
+    graphite: "#2F281C",   // marrom escuro - títulos e texto forte
+    muted: "#4A4239",      // texto secundário - parágrafos/corpo
+    whatsapp: "#25D366",   // manter (verde oficial do WhatsApp)
+    gold: "#B47D26",       // mesmo dourado do brand (usar para estrelas)
+  } as const;
+
+  // Cor adicional fora da paleta de marca, só para textos de apoio/selos
+  // (badges, legendas pequenas). Se quiser, adicionar como nova chave em
+  // theme.ts, ex.: "support: '#6B6257'".
+  support: "#6B6257"   // texto dos selos / apoio (ex.: legendas pequenas)
+
+Notas de uso (para orientar onde cada cor entra no layout):
+  - Fundo geral das seções: blush (#FAEADD), com blushLight (#FDF3EA) no
+    brilho/gradiente radial central (ex.: atrás do Hero).
+  - Título principal: graphite (#2F281C); a PALAVRA DE DESTAQUE dentro do
+    título (ex.: "cuidar de você") deve usar a cor brand (#B47D26) e ficar
+    em itálico (ver PASSO 4B, tipografia).
+  - Parágrafos/corpo: muted (#4A4239).
+  - Eyebrow ("Clínica Odontológica") e linha de selos: support (#6B6257),
+    em maiúsculas (ver PASSO 4B).
+  - Botão principal: fundo brand (#B47D26), texto branco, cantos
+    arredondados com raio ~46px (ou seja, bem "pill", quase cápsula).
+
+theme.ts continua sendo a ÚNICA fonte de verdade das cores — não hardcodar
+hex direto em nenhum componente; tudo passa por aqui e pelas classes do
+Tailwind (bg-brand, text-graphite, bg-blush, etc.).
+
+============================================================================
+PASSO 4B — TIPOGRAFIA OFICIAL (Google Fonts)
+============================================================================
+CONFIRMADO pela cliente em 26/06/2026. Duas famílias tipográficas, ambas
+do Google Fonts:
+
+  1. Cormorant Garamond — fonte de TÍTULO
+     Link: https://fonts.google.com/specimen/Cormorant+Garamond
+     - Peso usado: Medium (500)
+     - A PALAVRA DE DESTAQUE dentro do título (ex.: "cuidar de você") usa
+       Medium ITÁLICO (500, italic) e cor dourada (brand, #B47D26) — as
+       outras palavras do título ficam normais (não itálicas), na cor
+       graphite (#2F281C).
+
+  2. Jost — fonte de SUBTÍTULO / CORPO / MENU / EYEBROW / SELOS
+     Link: https://fonts.google.com/specimen/Jost
+     - Parágrafo/subtítulo: peso Light (300)
+     - Menu (itens de navegação): peso Regular (400)
+     - Eyebrow ("Clínica Odontológica") e a linha de selos: Jost Regular
+       (400), em MAIÚSCULAS, com letter-spacing de aproximadamente 5px
+       (no Tailwind, usar "tracking-[5px]" ou definir um valor customizado
+       em tailwind.config.ts, já que o tracking padrão do Tailwind não
+       chega nesse valor por padrão).
+
+COMO IMPLEMENTAR (sem fugir do padrão SOLID do projeto):
+
+  1. index.html — trocar o <link> de fontes do Google (hoje carrega só
+     "Inter") para carregar as duas famílias novas e os pesos certos:
+       <link rel="preconnect" href="https://fonts.googleapis.com" />
+       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+       <link
+         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400&display=swap"
+         rel="stylesheet"
+       />
+
+  2. tailwind.config.ts — adicionar uma nova chave de fontFamily para o
+     título, mantendo "sans" (Jost) como fonte padrão do corpo:
+       fontFamily: {
+         sans: ["Jost", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+         display: ["Cormorant Garamond", "Georgia", "serif"], // títulos
+       },
+     Assim, nos componentes, título usa a classe "font-display" e o resto
+     do texto usa o padrão "font-sans" (Jost) que já é aplicado globalmente.
+
+  3. tailwind.config.ts — adicionar um tracking customizado para o
+     letter-spacing de ~5px do eyebrow/selos (o Tailwind usa unidades em
+     "em", então 5px em fonte de ~14-15px é aproximadamente 0.33em):
+       extend: {
+         letterSpacing: {
+           eyebrow: "0.33em", // ~5px em fonte de 14-15px
+         },
+       },
+     Uso: className="font-sans uppercase tracking-eyebrow text-support"
+     (a classe "text-support" só existe se a cor "support" do PASSO 4 for
+     adicionada ao tailwind.config.ts junto das outras cores da paleta).
+
+  4. src/index.css — revisar se há algum font-family fixo definido no CSS
+     global que precise ser atualizado para "Jost" como fallback padrão
+     do body.
+
+TAMANHOS DE REFERÊNCIA (base: tela de 1440px de largura — são os tamanhos
+do DESKTOP; o projeto é mobile-first, então estes valores entram como o
+tamanho "lg:" no Tailwind, com tamanhos menores e proporcionais para
+mobile, seguindo o mesmo padrão responsivo que já existe no Hero.tsx):
+  - Título (Hero, font-display, Cormorant Garamond Medium): 96px no
+    desktop -> usar algo como text-5xl/text-6xl no mobile subindo para
+    text-8xl/text-9xl (ou um valor customizado) em lg:.
+  - Subtítulo/parágrafo (Jost Light 300): 20px no desktop -> text-base/
+    text-lg subindo para text-xl em lg:.
+  - Eyebrow / selos (Jost Regular 400, maiúsculo, tracking-eyebrow):
+    14–15px -> text-sm em todas as telas (não precisa escalar muito).
+  - Botão: 16px -> text-base.
+  - Botão principal: fundo brand (#B47D26), texto branco, "pill" bem
+    arredondado (raio ~46px -> no Tailwind, usar rounded-full em vez de
+    um valor fixo de 46px, já que rounded-full se adapta a qualquer altura
+    de botão e visualmente entrega o mesmo efeito de cápsula).
+
+============================================================================
+PASSO 5 — ADAPTAR TEXTOS: DE "PROFISSIONAL ÚNICA" PARA "CLÍNICA COM EQUIPE"
+============================================================================
+ATENÇÃO — esta é a parte que exige mais cuidado. O template foi escrito
+para UMA dentista (Dra. Karina), com frases hardcoded como "Sou a Dra.
+{nomeClinica}" em vários componentes. A Sorrir é uma clínica com 3
+dentistas (Dra. Cindy Cavalcanti, Dra. Anne Laissa Valentim, Dra. Ana
+Flávia Araújo), então o texto precisa virar discurso de CLÍNICA/EQUIPE,
+não de profissional individual.
+
+Arquivos com texto hardcoded para revisar e reescrever:
+
+  - src/components/sections/Hero.tsx
+      "Sou a Dra. {siteConfig.nomeClinica}" -> reescrever para algo como
+      "Bem-vindo(a) à {siteConfig.nomeClinica}" ou usar diretamente o
+      slogan real da clínica: "Seu sorriso merece o melhor!" (frase do
+      material oficial da clínica — usar como headline principal do Hero).
+      Mensagem de WhatsApp pré-preenchida: trocar "Ola Dra. ..." por
+      "Olá, Sorrir! Quero agendar minha avaliação."
+
+  - src/components/sections/About.tsx
+      Texto fala em "cirurgiã-dentista com especialização em Cirurgia e
+      Traumatologia Bucomaxilofacial" (perfil da Dra. Karina). Trocar por
+      texto institucional da clínica, usando a descrição real do material:
+      "Aqui na Sorrir Clínica Odontológica, cuidamos de você com carinho,
+      qualidade e tecnologia para transformar seu sorriso e sua vida."
+      mais os 3 destaques do material:
+        • Todas as especialidades odontológicas — um tratamento completo
+          para você e sua família.
+        • Estamos abertos de segunda à sábado! Mais flexibilidade para
+          cuidar do que mais importa: você.
+        • Agende sua consulta e transforme seu sorriso com quem entende
+          do assunto.
+
+  - src/components/sections/AboutDetails.tsx
+      Mesmo ajuste: trocar texto de biografia individual por texto
+      institucional/missão da clínica. Pode reaproveitar a estrutura de
+      "Ver mais" (sobreExtra.paragrafos) para falar de estrutura, equipe e
+      diferenciais da Sorrir.
+
+  - src/components/layout/Header.tsx e
+    src/components/sections/Contact.tsx
+      Mensagens de WhatsApp pré-preenchidas ("Olá! Gostaria de agendar uma
+      consulta com a Dra. {nomeClinica}.") -> trocar para linguagem de
+      clínica: "Olá! Gostaria de agendar uma consulta na Sorrir Clínica
+      Odontológica."
+
+NOVA SEÇÃO RECOMENDADA — "Nossas Dentistas"
+  O material oficial da clínica destaca a equipe (Dra. Cindy Cavalcanti,
+  Dra. Anne Laissa Valentim, Dra. Ana Flávia Araújo). Para manter a
+  arquitetura orientada a dados (mesmo padrão de services.ts/
+  testimonials.ts), criar:
+
+  1. src/types/index.ts -> adicionar interface:
+       export interface TeamMember {
+         name: string;
+         role?: string;      // ex.: "Cirurgiã-Dentista"
+         photo?: string;     // "/fotos/..." opcional
+       }
+
+  2. src/data/team.ts (novo arquivo) -> array com os 3 nomes reais:
+       Dra. Cindy Cavalcanti
+       Dra. Anne Laissa Valentim
+       Dra. Ana Flávia Araújo
+     (fotos individuais ainda não recebidas — ver PENDÊNCIAS; usar
+     iniciais/ícone placeholder até chegarem)
+
+  3. src/components/sections/Team.tsx (novo componente) -> grid simples
+     reaproveitando o padrão visual de ServiceCard.tsx, exibindo nome e
+     cargo de cada dentista. Adicionar a seção no App.tsx, entre "Sobre" e
+     "Depoimentos" (ou onde fizer mais sentido visualmente).
+
+  4. src/data/navigation.ts -> opcional, adicionar link "#equipe" no menu.
+
+============================================================================
+PASSO 6 — SERVIÇOS (src/data/services.ts)
+============================================================================
+A lista atual de serviços (Aparelhos Dentários, Extração, Restauração,
+Implante, Raio-X Digital, Cirurgias Ortognáticas) é genérica e compatível
+com "todas as especialidades odontológicas" citado no material da Sorrir.
+Pode ser mantida como ponto de partida, mas:
+  - O próprio arquivo já tem um aviso original: revisar os textos de
+    "details" com a clínica antes de publicar, para confirmar que cada
+    procedimento descrito é realmente oferecido pela Sorrir.
+  - Remover qualquer serviço que a Sorrir não ofereça e adicionar os que
+    faltarem (o arquivo já tem um bloco "MODELO" comentado pronto para
+    duplicar).
+
+============================================================================
+PASSO 7 — FOTOS E LOGO (pendências críticas antes de publicar)
+============================================================================
+O print enviado é uma peça de divulgação (post/flyer), não o arquivo da
+logo em alta qualidade nem fotos brutas da clínica. Para o site ficar
+100% real, ainda faltam:
+
+  - Logo oficial em arquivo vetorial (.svg de preferência) ou PNG em alta
+    resolução, com fundo transparente. Vai substituir
+    public/fotos/logo-completa.svg (Logo.tsx já está pronto para receber
+    qualquer arquivo nesse caminho, não precisa mexer no componente).
+  - Fotos reais da clínica: fachada, recepção, consultórios (o print já
+    mostra 1 foto de consultório — se a cliente autorizar, essa pode ser
+    usada/recortada, mas em boa resolução, não a versão comprimida do
+    print).
+  - Fotos da equipe (as 3 dentistas), se quiserem aparecer na seção
+    "Nossas Dentistas".
+  - Favicon oficial (ícone do dente sorridente já aparece na logo —
+    pode ser extraído da logo em alta resolução quando ela chegar).
+
+Enquanto essas fotos não chegam, o projeto pode ser desenvolvido e
+testado com os placeholders atuais do template, mas NÃO deve ir ao ar
+(deploy final/divulgação) com fotos que não são da Sorrir.
+
+============================================================================
+PASSO 8 — DEPOIMENTOS E VÍDEOS (src/data/testimonials.ts e
+videoTestimonials.ts)
+============================================================================
+Os depoimentos atuais (Mariana Alves, Rafael Souza, Juliana Pereira) e os
+vídeos são todos FICTÍCIOS/placeholder do template original. O próprio
+projeto já documenta a regra de LGPD: nunca publicar depoimento sem
+autorização real do paciente.
+
+Ação recomendada para o projeto da Sorrir:
+  - Deixar os arrays VAZIOS (testimonials = [] e videoTestimonials = [])
+    até a clínica fornecer depoimentos reais e autorizados, OU
+  - Esconder essas seções no App.tsx temporariamem até existir conteúdo
+    real.
+Nunca inventar depoimentos "de mentirinha" para o cliente real.
+
+============================================================================
+PASSO 9 — MANTER ARQUITETURA, SOLID E SEGURANÇA
+============================================================================
+- NÃO duplicar lógica: lib/security.ts, lib/whatsapp.ts, lib/maps.ts
+  continuam sendo os únicos pontos de sanitização/montagem de links.
+  Qualquer novo dado (ex.: telefone, mensagens) deve passar por essas
+  funções, igual ao padrão já existente.
+- Tipos centralizados em src/types/index.ts (incluir o novo TeamMember
+  ali, não em outro lugar).
+- Conteúdo em src/data/ e src/config/, visual em src/components/ — não
+  misturar texto fixo dentro de componente quando o dado já existe em
+  config/data (única exceção são os textos institucionais do PASSO 5,
+  que hoje estão hardcoded no template e precisam ser reescritos; o ideal
+  a longo prazo seria movê-los também para site.config.ts, se quiser
+  deixar ainda mais fácil de manter).
+- Não comitar .env (já está no .gitignore do projeto original — confirmar
+  que isso se manteve na cópia).
+
+============================================================================
+PASSO 10 — GIT E REPOSITÓRIO
+============================================================================
+1. Dentro de sorrir_clinica: git init
+2. Criar .env a partir de .env.example com os dados reais (whatsapp,
+   email quando tiver, endereço).
+3. git add . / git commit -m "Projeto inicial - Clínica Sorrir"
+4. Criar repositório novo e privado no GitHub (ex.: clinica-sorrir).
+5. git remote add origin <url> / git push -u origin main
+
+============================================================================
+PASSO 11 — DEPLOY GRATUITO NO VERCEL
+============================================================================
+NOTA: o plano gratuito (Hobby) do Vercel proíbe formalmente uso comercial
+nos termos de uso (qualquer deploy com objetivo de ganho financeiro de
+alguém envolvido na produção do site conta como "comercial"). Como o
+tráfego deste site será baixíssimo (link na bio do Instagram de uma única
+clínica) e a Vanessa decidiu assumir esse risco mesmo assim, seguimos com
+Vercel. Se em algum momento a conta for notificada/suspensa por isso, a
+alternativa pronta é o Cloudflare Pages (free, fluxo quase idêntico,
+sem essa restrição de uso comercial nos termos) — repetir os passos 1-4
+abaixo trocando "vercel.com" por "pages.cloudflare.com" e "Vercel" por
+"Cloudflare Pages" no painel.
+
+1. Acessar vercel.com e criar conta (login com GitHub é o mais simples).
+2. Clicar em "Add New… -> Project" e importar o repositório
+   "clinica-sorrir" do GitHub.
+3. Framework Preset: Vite (o Vercel detecta automaticamente).
+   - Build Command: npm run build (ou "vite build" — já configurado em
+     package.json)
+   - Output Directory: dist
+4. Em "Environment Variables", adicionar (mesmos nomes do .env):
+     VITE_WHATSAPP = 5581984131010
+     VITE_EMAIL = (preencher quando a clínica informar)
+     VITE_ENDERECO = Rua Apulcro de Assunção, 620 - San Martin, Recife/PE
+5. Clicar em Deploy. O Vercel gera uma URL gratuita do tipo
+   clinica-sorrir.vercel.app (pode-se trocar o nome do projeto no painel
+   para algo como sorrirclinica.vercel.app, sujeito a disponibilidade).
+6. Cada novo "git push" no branch main faz redeploy automático — ótimo
+   para ir ajustando depois que a clínica mandar fotos/cores/horários
+   reais.
+7. Copiar a URL final e colocar no link da bio do Instagram da clínica
+   (ou usar um Linktree, se quiser agrupar com outros links).
+8. Plano gratuito da Vercel é suficiente para esse uso (site estático,
+   baixo tráfego, sem necessidade de domínio próprio por enquanto).
+
+============================================================================
+PENDÊNCIAS — O QUE AINDA PRECISA CHEGAR DA CLIENTE/CLÍNICA
+============================================================================
+[x] Paleta de cores oficial — CONFIRMADA (ver PASSO 4)
+[x] Tipografia oficial — CONFIRMADA (ver PASSO 4B)
+[ ] Logo oficial em arquivo (.svg ou .png em alta resolução, fundo
+    transparente)
+[ ] Fotos reais da clínica (fachada, recepção, consultórios) em boa
+    resolução
+[ ] Fotos da equipe (3 dentistas), se forem aparecer na seção "Nossas
+    Dentistas"
+[ ] Horário de funcionamento exato (ex.: 08h às 18h, sábado até que
+    horas)
+[ ] E-mail de contato da clínica (se existir)
+[ ] Instagram / Facebook oficiais da clínica (@ ou link)
+[ ] Depoimentos reais de pacientes, com autorização (texto e/ou vídeo)
+[ ] Confirmação da lista final de serviços oferecidos (revisar
+    services.ts com a equipe)
+
+============================================================================
+CHECKLIST FINAL ANTES DE PUBLICAR DE VERDADE (divulgar o link)
+============================================================================
+[ ] site.config.ts com todos os dados reais (sem nenhum resquício de
+    "Karina Barcellos")
+[ ] index.html com título/meta atualizados
+[ ] Paleta de cores oficial aplicada em theme.ts (PASSO 4)
+[ ] Tipografia oficial aplicada (Cormorant Garamond + Jost, PASSO 4B)
+[ ] Todas as fotos são da Sorrir (nenhuma foto do template antigo)
+[ ] Logo real aplicada
+[ ] Textos de Hero/Sobre/Contato falando como CLÍNICA/EQUIPE, não como
+    profissional única
+[ ] Depoimentos e vídeos: reais e autorizados, ou seções ocultas/vazias
+[ ] Testado em mobile (F12 -> modo dispositivo) e em celular real
+[ ] npm run build sem erros, npm run preview revisado visualmente
+[ ] Deploy feito no Vercel e link testado em uma aba anônima
+[ ] Link final testado na bio do Instagram
+
+============================================================================
+FIM DO BRIEFING
+============================================================================

@@ -1,0 +1,23 @@
+PASTA DE FOTOS DO SITE
+======================
+
+Coloque aqui as fotos reais da dentista e da clinica.
+
+Como usar:
+  1. Salve a imagem nesta pasta. Exemplos:
+       public/fotos/dra-karina.jpg
+       public/fotos/clinica.jpg
+       public/fotos/paciente1.jpg
+
+  2. No codigo, referencie pelo caminho a partir da raiz publica
+     (NAO inclua a palavra "public"):
+       "/fotos/dra-karina.jpg"
+
+  Onde usar cada uma:
+   - Fotos da Dra./clinica  ->  src/config/site.config.ts  (campo "imagens")
+   - Fotos de pacientes     ->  src/data/testimonials.ts   (campo "avatar")
+   - Capas de video         ->  src/data/videoTestimonials.ts (campo "thumbnail")
+
+Dicas:
+  - Prefira imagens leves (largura ~1000px, formato .jpg ou .webp).
+  - Use sempre fotos com autorizacao de uso (principalmente de pacientes).

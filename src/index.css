@@ -1,0 +1,61 @@
+/* Diretivas do Tailwind: injetam as camadas base, componentes e utilitarios. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ajustes globais (camada base) */
+@layer base {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  html {
+    /* Scroll suave nativo ao navegar pelas ancoras (#secao) */
+    scroll-behavior: smooth;
+    /* Compensa o header fixo ao ancorar nas secoes */
+    scroll-padding-top: 5rem;
+    /*
+     * Encaixe suave ao rolar: a pagina TENDE a parar no inicio de cada secao,
+     * sem prender o usuario (por isso "proximity", e nao "mandatory").
+     * Cada <section> recebe as classes "min-h-screen snap-start" (ver os
+     * componentes de secao) para ocupar uma tela e marcar o ponto de encaixe.
+     */
+    scroll-snap-type: y proximity;
+  }
+
+  body {
+    @apply bg-white text-graphite antialiased;
+  }
+}
+
+/* Utilitarios personalizados (camada utilities) */
+@layer utilities {
+  /*
+   * Carrossel infinito (marquee) dos depoimentos.
+   * A faixa desliza da posicao 0 ate -50%. Como os cards sao renderizados
+   * DUAS vezes (lista duplicada no componente), ao chegar em -50% a imagem
+   * fica identica ao inicio e o loop recomeca SEM "pulo" visivel.
+   * A velocidade vem da variavel --marquee-duration, definida no componente
+   * de forma proporcional a quantidade de depoimentos.
+   */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee var(--marquee-duration, 30s) linear infinite;
+    will-change: transform; /* dica para o navegador animar de forma suave */
+  }
+
+  /* Acessibilidade: quem pede "menos animacao" no sistema ve a faixa parada. */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation: none;
+    }
+  }
+}
